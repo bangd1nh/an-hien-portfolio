@@ -137,6 +137,8 @@ export type Deliverable =
 export type Project = {
   slug: string;
   title: string;
+  /** Nhãn ngắn trên thẻ dự án */
+  tag: string;
   /** Nhóm nội dung theo mục lục Canva */
   category: string;
   subtitle: string;
@@ -150,6 +152,7 @@ export const projects: Project[] = [
   {
     slug: "legacy-sense",
     title: "Legacy Sense",
+    tag: "Event",
     category: "Event Experience",
     subtitle: events.items[0].subtitle,
     summary: events.description,
@@ -164,11 +167,12 @@ export const projects: Project[] = [
   {
     slug: "dan-non-hon-tho",
     title: "Đan nón Hồn Thơ",
+    tag: "Video",
     category: "Video Content",
     subtitle: "Dự án “Đan nón Hồn Thơ”",
     summary: videoContent.description,
     cover: { src: "/images/video-hon-tho-1.jpg", width: 576, height: 1024, alt: "Video TikTok Đan nón Hồn Thơ", position: "50% 32%" },
-    role: { items: [videoContent.description] },
+    role: { items: ["Phát triển ý tưởng cho video.", "Xây dựng kịch bản.", "Biên tập video ngắn bằng CapCut."] },
     deliverables: [
       { kind: "video", clip: reel[1] },
       { kind: "video", clip: reel[2] },
@@ -177,8 +181,9 @@ export const projects: Project[] = [
   {
     slug: "social-media",
     title: "Social media & Event Communication",
-    category: "Social media & event communication",
-    subtitle: `${social.copywriting.label} / ${social.planning.label}`,
+    tag: "Social",
+    category: "Social media",
+    subtitle: "Copywriting · Content planning",
     summary: social.description,
     cover: { src: "/images/social-copywriting-2.jpg", width: 472, height: 1021, alt: "Bài đăng mạng xã hội Hồn nón là cố đô", position: "50% 18%" },
     role: { items: [social.copywriting.text, social.planning.text] },
@@ -191,6 +196,7 @@ export const projects: Project[] = [
   {
     slug: "workshop-hoa-non",
     title: "Workshop Hoạ nón",
+    tag: "Workshop",
     category: "Event Experience",
     subtitle: events.items[1].subtitle,
     summary: events.description,
@@ -205,9 +211,4 @@ export const projects: Project[] = [
 
 export function getProject(slug: string) {
   return projects.find((p) => p.slug === slug);
-}
-
-/** Id các clip thuộc một dự án, theo thứ tự xuất hiện. */
-export function projectClipIds(project: Project) {
-  return project.deliverables.flatMap((d) => (d.kind === "video" ? [d.clip.id] : []));
 }

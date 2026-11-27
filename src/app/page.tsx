@@ -1,16 +1,22 @@
 import { Hero } from "@/components/hero";
-import { About, Education, SelectedProjects, ThankYou } from "@/components/sections";
-import { Showreel } from "@/components/showreel";
+import { HomeScenes } from "@/components/home-scenes";
+import { About, Education, SkillsMarquee, Toc, Work } from "@/components/home-sections";
+import { Contact, Events, Reel, Social } from "@/components/media-sections";
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <Showreel />
-      <SelectedProjects />
+      <Toc />
       <About />
       <Education />
-      <ThankYou />
+      <SkillsMarquee />
+      <Work />
+      <Reel />
+      <Social />
+      <Events />
+      <Contact />
+      <HomeScenes />
     </>
   );
 }

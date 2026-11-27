@@ -16,10 +16,3 @@ export function usePrefersReducedMotion() {
     () => false,
   );
 }
-
-/** Dừng mọi video đang phát trên trang, trừ video được chỉ định. */
-export function pauseAllVideos(except?: HTMLVideoElement | null) {
-  document.querySelectorAll("video").forEach((video) => {
-    if (video !== except && !video.paused) video.pause();
-  });
-}
