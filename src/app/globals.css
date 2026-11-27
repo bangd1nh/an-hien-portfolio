@@ -1,0 +1,233 @@
+@import "tailwindcss";
+
+/* Màn hình thấp nằm ngang (vd. điện thoại xoay ngang 844 × 390) */
+@custom-variant short (@media (orientation: landscape) and (max-height: 540px));
+
+@theme {
+  --color-ink: #020833;
+  --color-navy: #061a7a;
+  --color-royal: #1636c9;
+  --color-azure: #3d6cf0;
+  --color-periwinkle: #8fb0ff;
+  --color-mist: #dfe8ff;
+
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-face), ui-sans-serif, system-ui, sans-serif;
+  --font-script: var(--font-script-face), cursive;
+
+  --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
+  --animate-marquee-reverse: marquee var(--marquee-duration, 40s) linear infinite reverse;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-spin-slow: spin 18s linear infinite;
+
+  @keyframes marquee {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(var(--float-rotate, 0deg)); }
+    50% { transform: translateY(-14px) rotate(var(--float-rotate, 0deg)); }
+  }
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-mist);
+}
+
+::selection {
+  background: var(--color-azure);
+  color: white;
+}
+
+@layer components {
+  /* Kính mờ — lấy cảm hứng từ các khung glass trong file Canva */
+  .glass {
+    background: linear-gradient(135deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.04));
+    border: 1px solid rgb(255 255 255 / 0.22);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.25),
+      0 20px 60px -20px rgb(2 8 51 / 0.6);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+  }
+
+  /* Nền gần như đặc cho menu mobile — chữ marquee/chân dung không xuyên qua */
+  .nav-solid {
+    background: rgb(2 8 51 / 0.96);
+    border: 1px solid rgb(255 255 255 / 0.16);
+    box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.7);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+  }
+
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgb(223 232 255 / 0.45);
+  }
+
+  .section-bg {
+    /* lớp đầu tiên che mép trên/dưới để các section nối liền nhau không lộ vệt */
+    background:
+      linear-gradient(180deg, var(--color-ink) 0, transparent 14%, transparent 86%, var(--color-ink) 100%),
+      radial-gradient(60% 50% at 85% 10%, rgb(61 108 240 / 0.35), transparent 70%),
+      radial-gradient(50% 40% at 0% 100%, rgb(22 54 201 / 0.35), transparent 70%),
+      linear-gradient(180deg, var(--color-ink), #071460 60%, var(--color-ink));
+  }
+
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.07;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Hiệu ứng chuyển cảnh nổi bật: ảnh bìa dự án morph từ lưới sang trang  */
+/* chi tiết (và ngược lại). Mọi thứ khác chỉ crossfade rất nhanh.       */
+/* ------------------------------------------------------------------ */
+:root {
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+::view-transition-group(.morph) {
+  animation-duration: 620ms;
+  animation-timing-function: var(--ease-drawer);
+}
+/* giữ ảnh không bị méo khi tỉ lệ khung thay đổi (4:3 → 21:9) */
+::view-transition-old(.morph),
+::view-transition-new(.morph) {
+  height: 100%;
+  object-fit: cover;
+  overflow: clip;
+}
+::view-transition-image-pair(.morph) {
+  animation: via-blur 620ms var(--ease-drawer);
+}
+@keyframes via-blur {
+  35% { filter: blur(4px) brightness(1.08); }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+  animation-timing-function: ease-out;
+}
+
+/* header đứng yên làm điểm neo */
+::view-transition-group(site-header) { animation: none; z-index: 100; }
+::view-transition-old(site-header) { display: none; }
+::view-transition-new(site-header) { animation: none; }
+
+/* Dialog reel: mở bằng fade + scale nhẹ, đóng nhanh hơn mở */
+.reel-dialog {
+  overflow: hidden;
+  opacity: 0;
+  scale: 0.97;
+  transition:
+    opacity 160ms ease-out,
+    scale 160ms ease-out,
+    overlay 160ms allow-discrete,
+    display 160ms allow-discrete;
+}
+.reel-dialog[open] {
+  opacity: 1;
+  scale: 1;
+  transition-duration: 240ms;
+  transition-timing-function: var(--ease-out-strong);
+}
+@starting-style {
+  .reel-dialog[open] { opacity: 0; scale: 0.97; }
+}
+/* Thanh tua của trình phát reel: vùng chạm cao 28px, track mảnh */
+.reel-seek {
+  --progress: 0%;
+  appearance: none;
+  height: 1.75rem;
+  background: transparent;
+  cursor: pointer;
+}
+.reel-seek::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to right, #fff var(--progress), rgb(255 255 255 / 0.25) var(--progress));
+}
+.reel-seek::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to right, #fff var(--progress), rgb(255 255 255 / 0.25) var(--progress));
+}
+.reel-seek::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+}
+.reel-seek::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+}
+.reel-seek:focus-visible {
+  outline: 2px solid var(--color-periwinkle);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.reel-dialog::backdrop {
+  opacity: 0;
+  transition: opacity 240ms ease-out, overlay 240ms allow-discrete, display 240ms allow-discrete;
+}
+.reel-dialog[open]::backdrop { opacity: 1; }
+@starting-style {
+  .reel-dialog[open]::backdrop { opacity: 0; }
+}
+
+/* Nhãn "Phóng to": ẩn tới khi hover trên máy có chuột; luôn hiện trên màn hình
+   cảm ứng và khi thumbnail được focus bằng bàn phím */
+.zoom-badge { opacity: 0; }
+.group:hover .zoom-badge,
+.group:focus-visible .zoom-badge { opacity: 1; }
+@media (hover: none) {
+  .zoom-badge { opacity: 1; }
+}
+
+/* Nút tạm dừng ở hero dừng mọi chuyển động trang trí */
+[data-motion="paused"] :is(.animate-marquee, .animate-marquee-reverse, .animate-float, .animate-spin-slow) {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*),
+  ::view-transition-image-pair(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+  .reel-dialog { scale: 1; }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
