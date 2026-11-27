@@ -122,9 +122,9 @@ export type ReelClip = {
 };
 
 export const reel: ReelClip[] = [
-  { id: "legacy-sense", src: "/reel/legacy-sense.mp4", width: 576, height: 324, poster: "/images/video-legacy-sense.jpg", project: "Dự án “Legacy Sense”", orientation: "landscape" },
-  { id: "hon-tho-1", src: "/reel/hon-tho-1.mp4", width: 340, height: 460, poster: "/images/video-hon-tho-1.jpg", project: "Dự án “Đan nón Hồn Thơ”", orientation: "portrait" },
-  { id: "hon-tho-2", src: "/reel/hon-tho-2.mp4", width: 340, height: 456, poster: "/images/video-hon-tho-2.jpg", project: "Dự án “Đan nón Hồn Thơ”", orientation: "portrait" },
+  { id: "legacy-sense", src: "/reel/legacy-sense.mp4", width: 1024, height: 576, poster: "/images/video-legacy-sense.jpg", project: "Dự án “Legacy Sense”", orientation: "landscape" },
+  { id: "hon-tho-1", src: "/reel/hon-tho-1.mp4", width: 576, height: 1024, poster: "/images/video-hon-tho-1.jpg", project: "Dự án “Đan nón Hồn Thơ”", orientation: "portrait" },
+  { id: "hon-tho-2", src: "/reel/hon-tho-2.mp4", width: 576, height: 1024, poster: "/images/video-hon-tho-2.jpg", project: "Dự án “Đan nón Hồn Thơ”", orientation: "portrait" },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -160,7 +160,7 @@ export const projects: Project[] = [
     role: { label: events.contributionLabel, items: events.items[0].contributions },
     deliverables: [
       { kind: "video", clip: reel[0] },
-      { kind: "image", src: "/images/event-legacy-1.jpg", width: 820, height: 546, alt: "Toàn cảnh sự kiện Legacy Sense" },
+      { kind: "image", src: "/images/event-legacy-1.jpg", width: 2048, height: 1365, alt: "Toàn cảnh sự kiện Legacy Sense" },
       { kind: "image", src: "/images/event-legacy-2.jpg", width: 820, height: 546, alt: "Đội ngũ Legacy Sense" },
     ],
   },
@@ -200,11 +200,11 @@ export const projects: Project[] = [
     category: "Event Experience",
     subtitle: events.items[1].subtitle,
     summary: events.description,
-    cover: { src: "/images/event-workshop-2.jpg", width: 820, height: 547, alt: "Khách tham dự workshop hoạ nón cầm nón đã vẽ" },
+    cover: { src: "/images/event-workshop-2.jpg", width: 2048, height: 1366, alt: "Khách tham dự workshop hoạ nón cầm nón đã vẽ" },
     role: { label: events.contributionLabel, items: events.items[1].contributions },
     deliverables: [
-      { kind: "image", src: "/images/event-workshop-1.jpg", width: 820, height: 547, alt: "Khách tham dự đang hoạ nón" },
-      { kind: "image", src: "/images/event-workshop-2.jpg", width: 820, height: 547, alt: "Ảnh nhóm tại workshop hoạ nón" },
+      { kind: "image", src: "/images/event-workshop-1.jpg", width: 2048, height: 1366, alt: "Khách tham dự đang hoạ nón" },
+      { kind: "image", src: "/images/event-workshop-2.jpg", width: 2048, height: 1366, alt: "Ảnh nhóm tại workshop hoạ nón" },
     ],
   },
 ];
